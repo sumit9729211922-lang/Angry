@@ -1,0 +1,191 @@
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd1dc);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    padding:20px;
+}
+
+/* ===== CARD ===== */
+.card{
+    width:100%;
+    max-width:430px;
+    background:rgba(255,255,255,.95);
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    animation:pop .8s ease;
+    position:relative;
+    z-index:5;
+}
+
+@keyframes pop{
+    from{
+        opacity:0;
+        transform:scale(.7);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* ===== PHOTO SLIDER ===== */
+.slider{
+    width:230px;
+    height:230px;
+    margin:0 auto 20px;
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    border:5px solid white;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.slide{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    position:absolute;
+    left:0;
+    top:0;
+    opacity:0;
+    transition:1s;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+/* ===== TEXT ===== */
+h1{
+    color:#ff3366;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+h2{
+    color:#ff4d6d;
+    margin:15px 0;
+}
+
+p{
+    font-size:17px;
+    color:#444;
+    line-height:1.7;
+    margin:15px 0;
+}
+
+/* ===== BUTTONS ===== */
+button{
+    border:none;
+    padding:12px 28px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin:12px 8px;
+    transition:.3s;
+    font-weight:bold;
+}
+
+#yes{
+    background:#ff3366;
+    color:#fff;
+}
+
+#yes:hover{
+    transform:scale(1.08);
+    box-shadow:0 8px 20px rgba(255,51,102,.4);
+}
+
+#no{
+    background:#ececec;
+    color:#444;
+    position:absolute;
+}
+
+/* ===== FINAL MESSAGE ===== */
+#final{
+    display:none;
+    margin-top:20px;
+    animation:fade 1s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===== MARQUEE ===== */
+marquee{
+    margin-top:15px;
+    color:#ff0066;
+    font-weight:bold;
+}
+
+/* ===== AUDIO ===== */
+audio{
+    width:100%;
+    margin-top:15px;
+    border-radius:10px;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart{
+    position:absolute;
+    font-size:18px;
+    animation:float 8s linear infinite;
+    opacity:.35;
+    pointer-events:none;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(.8);
+    }
+    100%{
+        transform:translateY(-120vh) scale(1.3);
+    }
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:500px){
+
+.card{
+    padding:20px;
+}
+
+.slider{
+    width:200px;
+    height:200px;
+}
+
+h1{
+    font-size:25px;
+}
+
+p{
+    font-size:16px;
+}
+
+button{
+    width:130px;
+}
+}
